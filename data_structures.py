@@ -142,3 +142,72 @@ print(processor.process_next())
 print(processor.process_next())
 print(processor.process_next())
 print(processor.process_next())
+
+# Stretch Challenge - Doubly Linked List
+
+class DoublyNode:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+        self.prev = None
+
+class DoublyLinkedList:
+     def __init__(self):
+        self.head = None
+        self.tail = None
+
+     def insert_at_end(self, data):
+        new_node = DoublyNode(data)
+
+        if self.head is None:
+            self.head = new_node
+            self.tail = new_node
+            return
+
+        self.tail.next = new_node
+        new_node.prev = self.tail
+        self.tail = new_node
+     def display_reverse(self):
+        current = self.tail
+
+        while current:
+            print(current.data, end=" -> ")
+            current = current.prev
+
+        print("None")
+
+     def delete(self, target):
+        current = self.head
+
+        while current:
+            if current.data == target:
+
+                if current.prev:
+                    current.prev.next = current.next
+                else:
+                    self.head = current.next
+
+                if current.next:
+                    current.next.prev = current.prev
+                else:
+                    self.tail = current.prev
+
+                return True
+
+            current = current.next
+
+        return False
+
+     # Stretch Challenge - Tests
+
+dll = DoublyLinkedList()
+
+for val in [10, 20, 30, 40, 50]:
+    dll.insert_at_end(val)
+
+print("Reverse display:")
+dll.display_reverse()
+
+print("After deleting 30:")
+dll.delete(30)
+dll.display_reverse()
